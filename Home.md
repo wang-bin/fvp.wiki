@@ -39,3 +39,7 @@ Add 2 lines in your video_player examples
 - Playback control api in dart via ffi
 - Manage video renderers in platform specific manners. Receive player ptr via `MethodChannel` to construct player instance and set a renderer target.
 - Callbacks and events in C++ are notified by ReceivePort
+
+
+# Screenshots
+![fvp_linux](https://github.com/wang-bin/fvp/assets/785206/fe7bc2b5-e245-4637-aedf-fc9036cd2714)![fvp_win](https://github.com/wang-bin/fvp/assets/785206/80a17fed-12d5-4795-ae57-77a02438aa40)![fvp_macos](https://github.com/wang-bin/fvp/assets/785206/6905613b-f606-43ce-935d-33933711e304)
