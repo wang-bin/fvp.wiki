@@ -42,4 +42,6 @@ Add 2 lines in your video_player examples
 
 
 # Screenshots
-![fvp_linux](https://github.com/wang-bin/fvp/assets/785206/fe7bc2b5-e245-4637-aedf-fc9036cd2714)![fvp_win](https://github.com/wang-bin/fvp/assets/785206/80a17fed-12d5-4795-ae57-77a02438aa40)![fvp_macos](https://github.com/wang-bin/fvp/assets/785206/6905613b-f606-43ce-935d-33933711e304)
+![fvp_win](https://github.com/wang-bin/fvp/assets/785206/920bdd51-6947-4a00-87b4-9c1a21a68d51)
+![fvp_linux](https://github.com/wang-bin/fvp/assets/785206/ce2ad50b-2ead-43bb-bf25-6e2575c5ebe1)
+![fvp_macos](https://github.com/wang-bin/fvp/assets/785206/71de39a4-c5f0-4c8f-9920-d7dfc6cd0d9a)
