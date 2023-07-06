@@ -1,16 +1,21 @@
 # FVP
 
-[Flutter Video Player](https://pub.dev/packages/video_player) **Plugin** based on [libmdk](https://github.com/wang-bin/mdk-sdk) for all desktop and mobile platforms.
+A plugin for [Flutter Video Player](https://pub.dev/packages/video_player) to support all desktop and mobile platforms, with hardware accelerated decoding and optimal rendering. Based on [libmdk](https://github.com/wang-bin/mdk-sdk).
+
+Prebuilt example can be download from artifacts of [github actions](https://github.com/wang-bin/fvp/actions).
 
 ## Features
 - All platforms: Windows, Linux, macOS, iOS, Android
 - Optimal render api: d3d11 for windows, metal for macOS/iOS, OpenGL for Linux and Android
 - Hardware decoders are enabled by default
 - Minimal code change for existing [Video Player](https://pub.dev/packages/video_player) apps
-
+- Support most formats via FFmpeg demuxer and software decoders if not supported by gpu. You can use your own ffmpeg 4.0~6.x(or master branch) by removing bundled ffmpeg dynamic library.
+- High performance. Lower cpu, gpu and memory load than libmpv based players.
+- Small footprint. Only about 10MB size increase(platform dependent).
 
 ## How to Use
-Add 2 lines in your video_player examples
+
+`flutter pub add fvp` then add 2 lines in your video_player examples
 
 ```dart
 import 'package:fvp/fvp.dart';
@@ -18,7 +23,14 @@ import 'package:fvp/fvp.dart';
 MdkVideoPlayer.registerWith();
 ```
 
-## Build
+To select [other decoders](https://github.com/wang-bin/mdk-sdk/wiki/Decoders), pass options like this
+```dart
+MdkVideoPlayer.registerWith({'video.decoders': ['D3D11', 'NVDEC', 'FFmpeg']}); // windows
+```
+
+## Build this Git Repo
+
+If you are developing this project
 
 ```bash
 git submodule update --init
@@ -34,13 +46,6 @@ pod deintegrate
 pod cache clean mdk
 pod install --verbose
 ```
-
-## TODO:
-- [ ] Assets
-- [ ] Android vulkan rendering
-
-## Known Issues
-- Memory leak on linux if a player is disposed
 
 # Design
 - Playback control api in dart via ffi
