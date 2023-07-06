@@ -1,6 +1,6 @@
 # FVP
 
-A plugin for [Flutter Video Player](https://pub.dev/packages/video_player) to support all desktop and mobile platforms, with hardware accelerated decoding and optimal rendering. Based on [libmdk](https://github.com/wang-bin/mdk-sdk).
+A plugin for official [Flutter Video Player](https://pub.dev/packages/video_player) to support all desktop and mobile platforms, with hardware accelerated decoding and optimal rendering. Based on [libmdk](https://github.com/wang-bin/mdk-sdk).
 
 Prebuilt example can be download from artifacts of [github actions](https://github.com/wang-bin/fvp/actions).
 
