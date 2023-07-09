@@ -1,6 +1,6 @@
 # FVP
 
-A plugin for official [Flutter Video Player](https://pub.dev/packages/video_player) to support all desktop and mobile platforms, with hardware accelerated decoding and optimal rendering. Based on [libmdk](https://github.com/wang-bin/mdk-sdk).
+A plugin for official [Flutter Video Player](https://pub.dev/packages/video_player) to support all desktop and mobile platforms, with hardware accelerated decoding and optimal rendering. Based on [libmdk](https://github.com/wang-bin/mdk-sdk). You can also create your own players other than official `video_player` with [backend player api](#backend-player-api)
 
 Prebuilt example can be download from artifacts of [github actions](https://github.com/wang-bin/fvp/actions).
 
@@ -15,18 +15,29 @@ Prebuilt example can be download from artifacts of [github actions](https://gith
 
 ## How to Use
 
-`flutter pub add fvp` then add 2 lines in your video_player examples
+- Add [fvp](https://pub.dev/packages/fvp) in your pubspec.yaml dependencies: `flutter pub add fvp`
+- Add 2 lines in your video_player examples,
 
 ```dart
 import 'package:fvp/fvp.dart';
 
-MdkVideoPlayer.registerWith();
+MdkVideoPlayer.registerWith(); // in main(), or anywhere before creating a player
 ```
 
 To select [other decoders](https://github.com/wang-bin/mdk-sdk/wiki/Decoders), pass options like this
 ```dart
 MdkVideoPlayer.registerWith({'video.decoders': ['D3D11', 'NVDEC', 'FFmpeg']}); // windows
 ```
+
+### Backend Player API
+
+```dart
+import 'package:fvp/mdk.dart';
+```
+
+The plugin implements [VideoPlayerPlatform](https://pub.dev/packages/video_player_platform_interface) via [a thin wrapper](https://github.com/wang-bin/fvp/lib/video_player_mdk.dart) on [player.dart](https://github.com/wang-bin/fvp/lib/src/player.dart).
+
+Now we also expose this backend player api so you can create your own players easily, and gain more features than official [video_player](https://pub.dev/packages/video_player), for example, play from a given position, loop in a range, decoder selection, media information detail etc. You can also reuse the Player instance without unconditionally create and dispose, changing the `Player.media` is enough.
 
 # Design
 - Playback control api in dart via ffi
