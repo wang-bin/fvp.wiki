@@ -32,7 +32,7 @@ MdkVideoPlayer.registerWith({'video.decoders': ['D3D11', 'NVDEC', 'FFmpeg']}); /
 ### Backend Player API
 
 ```dart
-import 'package:fvp/mdk.dart';
+import 'package:fvp/mdk.dart' as mdk;
 ```
 
 The plugin implements [VideoPlayerPlatform](https://pub.dev/packages/video_player_platform_interface) via [a thin wrapper](https://github.com/wang-bin/fvp/blob/master/lib/video_player_mdk.dart) on [player.dart](https://github.com/wang-bin/fvp/blob/master/lib/src/player.dart).
