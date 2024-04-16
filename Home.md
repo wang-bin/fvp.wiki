@@ -7,22 +7,21 @@ Prebuilt example can be download from artifacts of [github actions](https://gith
 [More examples are here](https://github.com/wang-bin/mdk-examples/tree/master/flutter)
 
 ## Features
-- All platforms: Windows, Linux, macOS, iOS, Android
+- All platforms: Windows(including win7), Linux, macOS, iOS, Android.
 - You can choose official implementation or this plugin's
 - Optimal render api: d3d11 for windows, metal for macOS/iOS, OpenGL for Linux and Android
 - Hardware decoders are enabled by default
 - Minimal code change for existing [Video Player](https://pub.dev/packages/video_player) apps
-- Support most formats via FFmpeg demuxer and software decoders if not supported by gpu. You can use your own ffmpeg 4.0~6.x(or master branch) by removing bundled ffmpeg dynamic library.
+- Support most formats via FFmpeg demuxer and software decoders if not supported by gpu. You can use your own ffmpeg 4.0~7.0(or master branch) by removing bundled ffmpeg dynamic library.
 - High performance. Lower cpu, gpu and memory load than libmpv based players.
-- Small footprint. Only about 10MB size increase(platform dependent).
+- Support audio without video
+- Small footprint. Only about 10MB size increase per cpu architecture(platform dependent).
 
-## Requirements
-- Android: ndk 23 or later(ndk has a stupid abi break in 23)
 
 ## How to Use
 
 - Add [fvp](https://pub.dev/packages/fvp) in your pubspec.yaml dependencies: `flutter pub add fvp`
-- Add 2 lines in your video_player examples,
+- Add 2 lines in your video_player examples. **It's OPTIONAL for official video_player unsupported platforms(i.e. windows and linux)** since v0.16.0
 
 ```dart
 import 'package:fvp/fvp.dart';
@@ -30,7 +29,7 @@ import 'package:fvp/fvp.dart';
 registerWith(); // in main(), or anywhere before creating a player
 ```
 
-Then this plugin implementation will be used for all platforms. Sometimes you may want official implementation for android and ios, then you can call
+Then this plugin implementation will be used for all platforms. Without these lines the official implementation(if exists) will be used. You can also select the platforms to enable fvp implementation
 
 ```dart
 registerWith(options: {'platforms': ['windows', 'macos', 'linux']}); // only these platforms will use this plugin implementation
@@ -38,8 +37,13 @@ registerWith(options: {'platforms': ['windows', 'macos', 'linux']}); // only the
 
 To select [other decoders](https://github.com/wang-bin/mdk-sdk/wiki/Decoders), pass options like this
 ```dart
-registerWith(options: {'video.decoders': ['D3D11', 'NVDEC', 'FFmpeg']}); // windows
+registerWith(options: {
+    'video.decoders': ['D3D11', 'NVDEC', 'FFmpeg']
+    //'lowLatency': 1, // optional for network streams
+    }); // windows
 ```
+
+[The document](https://pub.dev/documentation/fvp/latest/fvp/registerWith.html) lists all options for `registerWith()`
 
 ### Backend Player API
 
@@ -58,6 +62,13 @@ Now we also expose this backend player api so you can create your own players ea
 - Manage video renderers in platform specific manners. Receive player ptr via `MethodChannel` to construct player instance and set a renderer target.
 - Callbacks and events in C++ are notified by ReceivePort
 - Function with a one time callback is async and returns a future
+
+
+# Enable Subtitles
+
+libass is required, and it's added to your app automatically for windows, macOS and android(remove ass.dll, libass.dylib and libass.so from mdk-sdk if you don't need it). For iOS, [download](https://sourceforge.net/projects/mdk-sdk/files/deps/dep.7z/download) and add `ass.framework` to your xcode project. For linux, system libass can be used, you may have to install manually via system package manager.
+
+If required subtitle font is not found in the system(e.g. android), you can add [assets/subfont.ttf](https://github.com/mpv-android/mpv-android/raw/master/app/src/main/assets/subfont.ttf) in pubspec.yaml as the fallback.
 
 # Screenshots
 ![fpv_android](https://user-images.githubusercontent.com/785206/248862591-40f458e5-d7ca-4513-b709-b056deaaf421.jpeg)
